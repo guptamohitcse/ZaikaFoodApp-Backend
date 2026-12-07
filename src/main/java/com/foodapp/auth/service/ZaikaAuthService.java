@@ -405,7 +405,7 @@ public class ZaikaAuthService {
             ResponseCookie tdCookie = ResponseCookie.from(TRUSTED_DEVICE_COOKIE, rawDeviceToken)
                     .httpOnly(true)
                     .secure(cookieSecure)
-                    .sameSite("Lax")
+                    .sameSite(cookieSecure ? "None" : "Lax")
                     .path("/api/auth")
                     .maxAge(Duration.ofDays(30))
                     .build();
@@ -637,7 +637,7 @@ public class ZaikaAuthService {
         ResponseCookie refreshCookie = ResponseCookie.from(REFRESH_COOKIE, rawRefresh)
                 .httpOnly(true)
                 .secure(cookieSecure)
-                .sameSite("Lax")
+                .sameSite(cookieSecure ? "None" : "Lax")
                 .path("/api/auth")
                 .maxAge(Duration.ofMillis(refreshExpirationMs))
                 .build();
@@ -701,7 +701,7 @@ public class ZaikaAuthService {
         ResponseCookie cleared = ResponseCookie.from(REFRESH_COOKIE, "")
                 .httpOnly(true)
                 .secure(cookieSecure)
-                .sameSite("Lax")
+                .sameSite(cookieSecure ? "None" : "Lax")
                 .path("/api/auth")
                 .maxAge(0)
                 .build();
