@@ -1,0 +1,88 @@
+server:
+  port: ${SERVER_PORT:8082}
+
+spring:
+  application:
+    name: zaika-backend
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/foodapp_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:1402}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    baseline-version: 0
+    locations: classpath:db/migration
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui/index.html
+    operationsSorter: method
+
+app:
+  frontend-url: ${FRONTEND_URL:http://localhost:5173}
+  jwt:
+    secret: ${JWT_SECRET:c3VwZXItc2VjdXJlLWZvb2RhcHAtand0LXNlY3JldC1rZXktbWluLTMyLWNoYXJzLWxvbmch}
+    access-expiration-ms: ${JWT_ACCESS_EXPIRATION_MS:900000}
+    refresh-expiration-ms: ${JWT_REFRESH_EXPIRATION_MS:604800000}
+    mfa-expiration-ms: 300000
+  cookie:
+    secure: ${COOKIE_SECURE:false}
+  auth:
+    otp-hmac-secret: ${OTP_HMAC_SECRET:zaika-dev-otp-hmac-secret-change-in-prod-32bytes!}
+    totp-encryption-key: ${TOTP_ENCRYPTION_KEY:MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=}
+    sms-enabled: ${SMS_ENABLED:false}
+    msg91-auth-key: ${MSG91_AUTH_KEY:}
+    msg91-template-id: ${MSG91_TEMPLATE_ID:}
+  google:
+    client-id: ${GOOGLE_CLIENT_ID:577342407276-nqalcsq7lucv1o2ik14tkijvbfrb35pd.apps.googleusercontent.com}
+    client-secret: ${GOOGLE_CLIENT_SECRET:}
+  admin:
+    username: ${ADMIN_USERNAME:admin}
+    email: ${ADMIN_EMAIL:zaikafoods.support@gmail.com}
+    password: ${ADMIN_PASSWORD:Admin@123456}
+    full-name: ${ADMIN_FULL_NAME:System Administrator}
+
+razorpay:
+  key:
+    id: ${RAZORPAY_KEY_ID:rzp_test_U4fxr6QvCs9qty}
+    secret: ${RAZORPAY_KEY_SECRET:imQBD3WQFy2LX4cahntrw3Xl}
+    webhook-secret: ${RAZORPAY_WEBHOOK_SECRET:zaika_webhook_test_secret}
+
+cohere:
+  api:
+    key: ${COHERE_API_KEY:}
+    token: ${COHERE_API_TOKEN:}
+  default-model: ${COHERE_MODEL:command-a-03-2025}
